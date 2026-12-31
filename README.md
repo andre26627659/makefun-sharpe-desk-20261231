@@ -4,12 +4,12 @@ Curated build work for Andre's entry in the make.fun Sharpe-ratio climb desk rou
 (campaign `sharpe-climb`, free entry, $250 across 10 places).
 
 The official desk entry is `DESK.json`. The strategy change submitted to the desk is in `strategy/lean.js` + `strategy/both-drifts.js`
-(made from campaign head `7bd7e69`) with its rationale in `docs/changes/lean-further-own-drifts.md`:
+(made from campaign head `d892602`) with its rationale in `docs/changes/lean-further-own-drifts.md`:
 `RATE` 0.00325 -> 0.0022, `WHOLE` 60 -> 75, `AWAY` 0.00023 -> 0.00018, letting the final step towards the own drifts use the distance the drifts justify
 instead of being rationed by the distance price.
 
-Public-sample backtest (32 in-sample paths, official `tools/backtest.mjs`): candidate Sharpe 14.98 vs head
-14.23, delta +0.75, move 0.089, mean gross 0.839, turnover 1.02x head, delta +0.50 at doubled costs.
+Public-sample backtest (32 in-sample paths, official `tools/backtest.mjs`): candidate Sharpe 16.11 vs head
+15.46, delta +0.65, move 0.081, mean gross 0.829, turnover 1.02x head, delta +0.43 at doubled costs.
 Both split halves are positive. The desk check itself runs on 256 fresh generated paths, so the sample
 numbers are evidence, not proof.
 

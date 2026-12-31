@@ -10,7 +10,7 @@ prices lets each step use the distance the drifts justify; raising whole-book ri
 at the same time keeps the extra distance in the lowest-risk directions and holds turnover near the head's.
 Neighbouring settings all improve on the head, so this is not a knife-edge setting.
 
-On the 32 public sample paths (in-sample; the check uses fresh paths): Sharpe 14.98 against the head's 14.23,
-delta +0.75, move 0.089 of the head's book, mean gross 0.839, turnover 1.02x the head's, and delta +0.50 with
-every cost doubled. Both 16-path halves are positive (+0.75 / +0.75), as are the even/odd halves and all four
+On the 32 public sample paths (in-sample; the check uses fresh paths): Sharpe 16.11 against the head's 15.46,
+delta +0.65, move 0.081 of the head's book, mean gross 0.829, turnover 1.02x the head's, and delta +0.43 with
+every cost doubled. Both 16-path halves are positive (+0.65 / +0.66), as are the even/odd halves and all four
 8-path quarters.
