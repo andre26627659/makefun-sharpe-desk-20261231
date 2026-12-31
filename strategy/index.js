@@ -7,6 +7,7 @@ import { createChallengerState, snapshotPreDrift, updateChallengerState } from '
 import { createDriftState, driftAlpha, driftConfidence, updateDriftState } from './drift.js';
 import { createJointBook } from './joint-book.js';
 import { createOverlay } from './overlay.js';
+import { createExecutionBand } from './band.js';
 import { solveL1QP } from './optimizer.js';
 import { baseStressCovariance, stressCovariance } from './risk.js';
 import { createTilt } from './tilt.js';
@@ -233,6 +234,7 @@ export function createStrategy() {
   const joint = createJointBook();
   const tilt = createTilt();
   const overlay = createOverlay();
+  const band = createExecutionBand();
   const estimate = createForecast(joint);
   const execute = createExecution();
   const baseline = createBaselineSleeve();
@@ -245,7 +247,6 @@ export function createStrategy() {
   let reference = null;
   let rawHead = null;
   let book = {};
-  let heldBook = null;
 
   return {
     onBar(hour) {
@@ -272,9 +273,7 @@ export function createStrategy() {
       }
       const final = joint.decide((hour.t / HOUR_MS) % 24, costs, book);
       const tilted = tilt.step(hour, final ? quantiseWeights(final) : book);
-      const outBook = overlay.decide(hour.t, costs, tilted, final !== null);
-      if (heldBook === null || ((hour.t / HOUR_MS) % 24) % 6 === 0) heldBook = outBook;
-      return heldBook;
+      return band.step(overlay.decide(hour.t, costs, tilted, final !== null));
     },
   };
 }
