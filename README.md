@@ -3,19 +3,14 @@
 Curated build work for Andre's entry in the make.fun Sharpe-ratio climb desk round of 31 December 2026
 (campaign `sharpe-climb`, free entry, $250 across 10 places).
 
-The official desk entry is `DESK.json`. The strategy change submitted to the desk is in `strategy/`
-(`index.js`, `joint-book.js`, `overlay.js`, `band.js`, made from campaign head `380c2f8`) with its rationale in
-`docs/changes/ou-expression-slower-execution.md`:
+The official desk entry is `DESK.json`. The strategy change submitted to the desk is in `strategy/lean.js`
+(made from campaign head `4f3773c`) with its rationale in `docs/changes/lean-further-own-drifts.md`:
+`RATE` 0.0065 -> 0.0028, letting the final step towards the own drifts use the distance the drifts justify
+instead of being rationed by the distance price.
 
-- `HEAD_ANCHOR` 220 -> 145 in `joint-book.js`, letting the Bayes-gated OU drift express further instead of
-  being shrunk a second time.
-- `MOM_SCALE` 0.06 -> 0.05 in `overlay.js`, trimming fast-momentum double-counting.
-- A final-book execution band (`band.js`, wired in `index.js`) holds each weight until the finished book wants
-  to move it by at least 0.01, netting hourly layer noise instead of paying venue fees and pool impact on it.
-
-Public-sample backtest (32 in-sample paths, official `tools/backtest.mjs`): candidate Sharpe 9.51 vs head
-8.95, delta +0.56, move 0.085, mean gross 0.872, turnover 0.88x head, delta +0.92 at doubled costs.
-Both split halves are positive. The desk check itself runs on
-256 fresh generated paths, so the sample numbers are evidence, not proof.
+Public-sample backtest (32 in-sample paths, official `tools/backtest.mjs`): candidate Sharpe 11.84 vs head
+10.67, delta +1.17, move 0.089, mean gross 0.868, turnover 1.05x head, delta +0.95 at doubled costs.
+Both split halves are positive. The desk check itself runs on 256 fresh generated paths, so the sample
+numbers are evidence, not proof.
 
 No secrets, keys or credentials are in this repository.
